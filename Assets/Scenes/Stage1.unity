@@ -1422,6 +1422,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   clearPanel: {fileID: 913907358}
   currentTime: 0
+  audio: {fileID: 299304311}
+  clearAudio: {fileID: 8300000, guid: 8ce8087974daffc41b0e39a5913f577b, type: 3}
 --- !u!4 &1054230182
 Transform:
   m_ObjectHideFlags: 0

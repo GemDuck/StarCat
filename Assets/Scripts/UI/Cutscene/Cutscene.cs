@@ -2,6 +2,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
+[System.Serializable]
+public class CutsceneSound
+{
+    public AudioClip[] sounds;
+}
+
 public class Cutscene : MonoBehaviour
 {
     public Image cutsceneImage;
@@ -20,6 +26,10 @@ public class Cutscene : MonoBehaviour
 
     [Header("두 번째 BGM 시작 이미지 번호")]
     public int secondBGMStartIndex = 6;
+
+    [Header("컷신 효과음")]
+    public AudioSource sfxAudioSource;
+    public CutsceneSound[] cutsceneSounds;
 
     private int currentIndex = 0;
     private float timer = 0f;
@@ -58,6 +68,8 @@ public class Cutscene : MonoBehaviour
         cutsceneImage.sprite = cutsceneSprites[currentIndex];
         cutsceneImage.SetNativeSize();
         timer = 0f;
+
+        PlayCutsceneSound();
 
         if (useSecondBGM &&
             !secondBGMPlayed &&
@@ -104,11 +116,42 @@ public class Cutscene : MonoBehaviour
         audioSource.Play();
     }
 
+    private void PlayCutsceneSound()
+    {
+        if (sfxAudioSource == null)
+            return;
+
+        if (cutsceneSounds == null)
+            return;
+
+        if (currentIndex >= cutsceneSounds.Length)
+            return;
+
+        if (cutsceneSounds[currentIndex] == null)
+            return;
+
+        if (cutsceneSounds[currentIndex].sounds == null)
+            return;
+
+        foreach (AudioClip sound in cutsceneSounds[currentIndex].sounds)
+        {
+            if (sound != null)
+            {
+                sfxAudioSource.PlayOneShot(sound);
+            }
+        }
+    }
+
     private void EndEnd()
     {
         if (audioSource != null)
         {
             audioSource.Stop();
+        }
+
+        if (sfxAudioSource != null)
+        {
+            sfxAudioSource.Stop();
         }
 
         gameObject.SetActive(false);
