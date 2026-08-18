@@ -756,7 +756,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2630087201789613832, guid: 6abe6f0bf828c834298fab11a2f29024, type: 3}
       propertyPath: cutsceneSounds.Array.data[6].sounds.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2630087201789613832, guid: 6abe6f0bf828c834298fab11a2f29024, type: 3}
       propertyPath: cutsceneSounds.Array.data[7].sounds.Array.size

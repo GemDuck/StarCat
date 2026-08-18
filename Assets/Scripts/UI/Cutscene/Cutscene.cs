@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
@@ -6,6 +7,9 @@ using UnityEngine.InputSystem;
 public class CutsceneSound
 {
     public AudioClip[] sounds;
+
+    [Range(0f, 1f)]
+    public float[] volumes;
 }
 
 public class Cutscene : MonoBehaviour
@@ -31,18 +35,43 @@ public class Cutscene : MonoBehaviour
     public AudioSource sfxAudioSource;
     public CutsceneSound[] cutsceneSounds;
 
+    [Header("중간 페이드 사용")]
+    public bool useMiddleFade = false;
+
+    [Header("중간 페이드 시작 이미지 번호")]
+    public int middleFadeIndex = 6;
+
+    [Header("중간 페이드 이미지")]
+    public Image fadeImage;
+
+    [Header("중간 페이드 시간")]
+    public float fadeTime = 1f;
+
     private int currentIndex = 0;
     private float timer = 0f;
     private bool secondBGMPlayed = false;
+    private bool isFading = false;
 
     private void Start()
     {
+        if (fadeImage != null)
+        {
+            Color fadeColor = fadeImage.color;
+            fadeColor.a = 0f;
+            fadeImage.color = fadeColor;
+
+            fadeImage.raycastTarget = false;
+        }
+
         PlayFirstBGM();
         ShowCurrentImage();
     }
 
     private void Update()
     {
+        if (isFading)
+            return;
+
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             EndEnd();
@@ -81,15 +110,69 @@ public class Cutscene : MonoBehaviour
 
     private void NextImage()
     {
-        currentIndex++;
+        int nextIndex = currentIndex + 1;
 
-        if (currentIndex >= cutsceneSprites.Length)
+        if (nextIndex >= cutsceneSprites.Length)
         {
             EndEnd();
             return;
         }
 
+        if (useMiddleFade &&
+            nextIndex == middleFadeIndex &&
+            fadeImage != null)
+        {
+            StartCoroutine(MiddleFadeRoutine());
+            return;
+        }
+
+        currentIndex++;
         ShowCurrentImage();
+    }
+
+    private IEnumerator MiddleFadeRoutine()
+    {
+        isFading = true;
+
+        Color fadeColor = fadeImage.color;
+
+        // 화면을 천천히 검게 만들기
+        float elapsedTime = 0f;
+
+        while (elapsedTime < fadeTime)
+        {
+            elapsedTime += Time.deltaTime;
+
+            fadeColor.a = Mathf.Lerp(0f, 1f, elapsedTime / fadeTime);
+            fadeImage.color = fadeColor;
+
+            yield return null;
+        }
+
+        fadeColor.a = 1f;
+        fadeImage.color = fadeColor;
+
+        // 완전히 검어진 상태에서 다음 컷신 이미지로 변경
+        currentIndex++;
+        ShowCurrentImage();
+
+        // 다시 화면이 보이도록 페이드
+        elapsedTime = 0f;
+
+        while (elapsedTime < fadeTime)
+        {
+            elapsedTime += Time.deltaTime;
+
+            fadeColor.a = Mathf.Lerp(1f, 0f, elapsedTime / fadeTime);
+            fadeImage.color = fadeColor;
+
+            yield return null;
+        }
+
+        fadeColor.a = 0f;
+        fadeImage.color = fadeColor;
+
+        isFading = false;
     }
 
     private void PlayFirstBGM()
@@ -133,11 +216,21 @@ public class Cutscene : MonoBehaviour
         if (cutsceneSounds[currentIndex].sounds == null)
             return;
 
-        foreach (AudioClip sound in cutsceneSounds[currentIndex].sounds)
+        for (int i = 0; i < cutsceneSounds[currentIndex].sounds.Length; i++)
         {
+            AudioClip sound = cutsceneSounds[currentIndex].sounds[i];
+
             if (sound != null)
             {
-                sfxAudioSource.PlayOneShot(sound);
+                float volume = 1f;
+
+                if (cutsceneSounds[currentIndex].volumes != null &&
+                    i < cutsceneSounds[currentIndex].volumes.Length)
+                {
+                    volume = cutsceneSounds[currentIndex].volumes[i];
+                }
+
+                sfxAudioSource.PlayOneShot(sound, volume);
             }
         }
     }

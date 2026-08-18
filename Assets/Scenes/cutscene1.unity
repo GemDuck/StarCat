@@ -751,6 +751,26 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: cutsceneSounds.Array.data[0].volumes.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: cutsceneSounds.Array.data[1].volumes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: cutsceneSounds.Array.data[3].volumes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: cutsceneSounds.Array.data[4].volumes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: cutsceneSounds.Array.data[5].volumes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
       propertyPath: 'cutsceneSounds.Array.data[0].sounds.Array.data[0]'
       value: 
       objectReference: {fileID: 8300000, guid: 80cb27f53474ed144873bf482714be56, type: 3}
@@ -802,6 +822,30 @@ PrefabInstance:
       propertyPath: 'cutsceneSounds.Array.data[8].sounds.Array.data[0]'
       value: 
       objectReference: {fileID: 8300000, guid: 7c0639ddcb680614aaad2f16ab6d12d2, type: 3}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: 'cutsceneSounds.Array.data[0].volumes.Array.data[0]'
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: 'cutsceneSounds.Array.data[0].volumes.Array.data[1]'
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: 'cutsceneSounds.Array.data[1].volumes.Array.data[0]'
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: 'cutsceneSounds.Array.data[3].volumes.Array.data[0]'
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: 'cutsceneSounds.Array.data[4].volumes.Array.data[0]'
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2630087201789613832, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
+      propertyPath: 'cutsceneSounds.Array.data[5].volumes.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5435739737129280026, guid: c0e632da6af5d294ba08c02b0025a1cc, type: 3}
       propertyPath: m_Pivot.x
       value: 0
