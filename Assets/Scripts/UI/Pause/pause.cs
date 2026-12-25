@@ -1,57 +1,46 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class pause : MonoBehaviour
 {
     public GameObject pauseUI;
     public string mainMenuSceneName = "MainmenuUI";
-    private bool p = false;
+    bool paused;
 
-    private void Start()
+    void Awake()
     {
+        var scaler = GetComponentInChildren<CanvasScaler>(true);
+        if (scaler)
+        {
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        }
         pauseUI.SetActive(false);
-        Time.timeScale = 1f;
     }
 
-    private void Update()
+    void Update()
     {
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            if (p)
-            {
-                Continue();
-            }
-            else
-            {
-                Pause();
-            }
-        }
+        if (GameFlow.Loading || !GameFlow.Skip) return;
+        if (paused) Continue();
+        else Pause();
     }
 
     public void Pause()
     {
         pauseUI.SetActive(true);
-        Time.timeScale = 0f;
-        p = true;
+        Time.timeScale = 0;
+        paused = true;
     }
 
     public void Continue()
     {
         pauseUI.SetActive(false);
-        Time.timeScale = 1f;
-        p = false;
+        Time.timeScale = 1;
+        paused = false;
     }
 
-    public void Restart()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-
-    public void GoGoMainMenu()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
-    }
+    public void Restart() => GameFlow.Load(SceneManager.GetActiveScene().name);
+    public void GoGoMainMenu() => GameFlow.Load(mainMenuSceneName);
 }

@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 2099811087184334535}
   - component: {fileID: 9025133384763164407}
   - component: {fileID: 3815301655433803339}
-  - component: {fileID: 3433977871994175959}
   - component: {fileID: 1181212352301765011}
   m_Layer: 0
   m_Name: berry
@@ -84,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: -1984992926974994423, guid: 189ed66af4b759745bca48c6a6168474, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -108,33 +107,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Berry
   speed: 2
   gameOverY: -4.5
---- !u!50 &3433977871994175959
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1793500051010889672}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
+  berrys:
+  - {fileID: -1984992926974994423, guid: 189ed66af4b759745bca48c6a6168474, type: 3}
+  - {fileID: -947930032339630240, guid: f2966918e7c8b084ebcdcbb34f8f7256, type: 3}
+  - {fileID: -1191260600973338289, guid: 4b003b538c658e448a230de83e46a251, type: 3}
+  - {fileID: -190947471057224819, guid: 3d4d4fe639faa1145b0fe503b0d32260, type: 3}
+  - {fileID: 7254133367735298143, guid: 99b771376b94f1f41b1bf44d86748aeb, type: 3}
 --- !u!61 &1181212352301765011
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -173,7 +151,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.84, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

@@ -2,14 +2,11 @@ using UnityEngine;
 
 public class BGMBGM : MonoBehaviour
 {
-    private AudioSource audioSource;
+    void Start() => RefreshVolume();
 
-    private void Start()
+    public void RefreshVolume()
     {
-        audioSource = GetComponent<AudioSource>();
-
-        int savedVolume = PlayerPrefs.GetInt("BGMVolume", 6);
-
-        audioSource.volume = savedVolume / 10f;
+        if (SettingManager.Instance && TryGetComponent(out AudioSource source))
+            source.volume = SettingManager.Instance.MusicLevel;
     }
 }

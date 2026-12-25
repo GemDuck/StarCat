@@ -54,21 +54,7 @@ public class HP : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        //테스트하려고 해둔것!!
-        //숫자 1을 누르면 HP 1 감소
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            TakeDamage(1);
-        }
-
-        //숫자 2를 누르면 HP 2 감소
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            TakeDamage(2);
-        }
-    }
+    
 
     void SetStageHeart()
     {
@@ -77,7 +63,7 @@ public class HP : MonoBehaviour
         currentheart = heartsprites[stageIndex];
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage) // 불러오기
     {
         if (Damage)
         {
