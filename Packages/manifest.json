@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.magnzs.water-2d": "file:C:/Users/Admin/Downloads/unity-water-2d-main",
     "com.unity.2d.animation": "13.0.4",
     "com.unity.2d.aseprite": "3.0.1",
     "com.unity.2d.psdimporter": "12.0.1",

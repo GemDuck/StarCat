@@ -8,29 +8,57 @@ public class Berry : MonoBehaviour
 
     private bool isGameOver = false;
 
+    private int currentBerryIndex = 0; // 현재 베리 인덱스
+
+    public Sprite[] berrys = new Sprite[5];
+
+    private SpriteRenderer spriteRenderer;
+
+    private void Start()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
     void Update()
     {
         if (isGameOver) return;
 
-        // 위에서 아래로 이동
         transform.Translate(Vector2.down * speed * Time.deltaTime);
 
-        // Y 좌표가 -4.5 이하로 내려가면 플레이어가 놓친 것으로 간주 -> 게임오버!
         if (transform.position.y <= gameOverY)
         {
             TriggerGameOver();
+        }
+        switch (currentBerryIndex)
+        {
+            case 0:
+                spriteRenderer.sprite = berrys[0];
+                break;
+            case 1:
+                spriteRenderer.sprite = berrys[1];
+                break;
+            case 2:
+                spriteRenderer.sprite = berrys[2];
+                break;
+            case 3:
+                spriteRenderer.sprite = berrys[3];
+                break;
+            case 4:
+                spriteRenderer.sprite = berrys[4];
+                break;
+
+
         }
     }
 
     // 플레이어와 충돌(먹었을 때) 처리
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // 플레이어의 태그가 "Player"인지 확인
         if (other.CompareTag("Player"))
         {
-            // 먹었으므로 오브젝트 파괴
             Destroy(gameObject);
         }
+        currentBerryIndex++;
     }
 
     private void TriggerGameOver()
@@ -38,29 +66,24 @@ public class Berry : MonoBehaviour
         isGameOver = true;
         Debug.Log("필수 오브젝트를 놓쳤습니다! Game Over!");
 
-        // 1. 플레이어 죽음/게임오버 처리 호출
         PlayerMove player = FindAnyObjectByType<PlayerMove>();
         if (player != null)
         {
-            // 기존 플레이어의 Die() 함수가 있다면 호출합니다.
             player.SendMessage("Die", SendMessageOptions.DontRequireReceiver);
         }
 
-        // 2. 씬 내의 모든 EnemySpawner 정지
-        EnemySpawner[] spawners = FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None);
-        foreach (EnemySpawner spawner in spawners)
+        EnemySpawnerStage2[] spawners = FindObjectsByType<EnemySpawnerStage2>(FindObjectsSortMode.None);
+        foreach (EnemySpawnerStage2 spawner in spawners)
         {
             spawner.GameOver();
         }
 
-        // 3. 씬 내의 모든 SpecialWaveSpawner 정지
         BerrySpawner[] waveSpawners = FindObjectsByType<BerrySpawner>(FindObjectsSortMode.None);
         foreach (BerrySpawner waveSpawner in waveSpawners)
         {
             waveSpawner.GameOver();
         }
 
-        // 4. 떨어지고 있는 다른 WaveMove 오브젝트들도 멈춤
         WaveMove[] waves = FindObjectsByType<WaveMove>(FindObjectsSortMode.None);
         foreach (WaveMove wave in waves)
         {
@@ -68,7 +91,6 @@ public class Berry : MonoBehaviour
         }
     }
 
-    // 플레이어가 죽었을 때 움직임을 멈추는 함수
     public void GameOver()
     {
         BroadcastMessage("GameOver");
