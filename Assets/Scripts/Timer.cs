@@ -7,6 +7,9 @@ public class Timer : MonoBehaviour
 
     private bool isCleared = false;
 
+    public AudioSource audio;
+    public AudioClip clearAudio;
+
     void Start()
     {
         clearPanel.SetActive(false);
@@ -18,7 +21,7 @@ public class Timer : MonoBehaviour
 
         currentTime += Time.deltaTime;  
 
-        
+    
     }
 
     void GameClear()
@@ -26,6 +29,7 @@ public class Timer : MonoBehaviour
         if (currentTime >= 180f)
         {
             isCleared = true;
+            audio.PlayOneShot(clearAudio);
             clearPanel.SetActive(true);
 
         }

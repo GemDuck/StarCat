@@ -35,6 +35,7 @@ RectTransform:
   - {fileID: 4958494534717808694}
   - {fileID: 3216709042872162719}
   - {fileID: 654454852130721744}
+  - {fileID: 2485880644712096268}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -135,6 +136,43 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c2ad2c3056c19114990497b81d783859, type: 3}
   - {fileID: 21300000, guid: 2446e401b6788ce498707cec765c71ab, type: 3}
   nTime: 1.7
+  audioSource: {fileID: 0}
+  firstBGM: {fileID: 8300000, guid: 2a9542c815a037e41a7dafc50895175b, type: 3}
+  useSecondBGM: 1
+  secondBGM: {fileID: 8300000, guid: 2f86318b18fb5a34a9eecf7bac4b152f, type: 3}
+  secondBGMStartIndex: 6
+  sfxAudioSource: {fileID: 0}
+  cutsceneSounds:
+  - sounds:
+    - {fileID: 8300000, guid: 55d2433b73745d04694acb9f17d4b69e, type: 3}
+    - {fileID: 8300000, guid: 9f01d7807875daa448651b53b6a1adbc, type: 3}
+  - sounds: []
+  - sounds: []
+  - sounds:
+    - {fileID: 8300000, guid: 277e091ae6eb17e44a1e741af9622f5e, type: 3}
+    - {fileID: 8300000, guid: 7477fd6c058e6524fb3cc966635e5e34, type: 3}
+    - {fileID: 8300000, guid: e3ef6aca1e44b4844a7205207a6a9de3, type: 3}
+  - sounds:
+    - {fileID: 8300000, guid: 1abeaa6bccf267243a5f805d03b73cbd, type: 3}
+  - sounds: []
+  - sounds:
+    - {fileID: 8300000, guid: eda1756017760ea4db67408d9de13530, type: 3}
+    - {fileID: 8300000, guid: e122d5109981eaf4d82ae11e98e44086, type: 3}
+    - {fileID: 8300000, guid: c1571557186e0db4e9dc87da4fea38ef, type: 3}
+  - sounds: []
+  - sounds: []
+  - sounds: []
+  - sounds: []
+  - sounds: []
+  - sounds: []
+  - sounds:
+    - {fileID: 8300000, guid: 2c943f055c1716f46b230da00f7cb51a, type: 3}
+  - sounds:
+    - {fileID: 8300000, guid: 696a25484313aa542a26e8b74811806f, type: 3}
+  useMiddleFade: 1
+  middleFadeIndex: 6
+  fadeImage: {fileID: 8318223797535661336}
+  fadeTime: 1
 --- !u!1 &2156737182749307562
 GameObject:
   m_ObjectHideFlags: 0
@@ -360,6 +398,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &4022508210904332640
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2485880644712096268}
+  - component: {fileID: 3452510219717540644}
+  - component: {fileID: 8318223797535661336}
+  m_Layer: 5
+  m_Name: fade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2485880644712096268
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022508210904332640}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5435739737129280026}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3452510219717540644
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022508210904332640}
+  m_CullTransparentMesh: 1
+--- !u!114 &8318223797535661336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022508210904332640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8411865608543734708
 GameObject:
   m_ObjectHideFlags: 0
