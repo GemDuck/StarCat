@@ -11,20 +11,32 @@ public class BGMVolume : MonoBehaviour
     public GameObject volumepanel;
     public Toggle BGMtoggle;
 
-    private void Start()
+    public Toggle masterToggle, effectsToggle, ambientToggle;
+    bool connected;
+
+    public void RestoreAudio(SettingManager settings)
     {
-        currentVolume = PlayerPrefs.GetInt("BGMVolume", currentVolume);
+        if (!connected)
+        {
+            masterToggle.onValueChanged.AddListener(value => settings.SaveChannels(value, settings.EffectsEnabled, settings.AmbientEnabled));
+            effectsToggle.onValueChanged.AddListener(value => settings.SaveChannels(settings.MasterEnabled, value, settings.AmbientEnabled));
+            ambientToggle.onValueChanged.AddListener(value => settings.SaveChannels(settings.MasterEnabled, settings.EffectsEnabled, value));
+            connected = true;
+        }
+        currentVolume = settings.Volume;
+        bool on = settings.MasterEnabled;
+        masterToggle.SetIsOnWithoutNotify(on);
+        BGMtoggle.SetIsOnWithoutNotify(on && settings.MusicEnabled);
+        effectsToggle.SetIsOnWithoutNotify(on && settings.EffectsEnabled);
+        ambientToggle.SetIsOnWithoutNotify(on && settings.AmbientEnabled);
+        BGMtoggle.interactable = effectsToggle.interactable = ambientToggle.interactable = on;
+        volumepanel.SetActive(on && settings.MusicEnabled);
         VolumeNemo();
     }
 
     public void SetVolume(int volume)
     {
-        currentVolume = Mathf.Clamp(volume, 0, 10);
-
-        PlayerPrefs.SetInt("BGMVolume", currentVolume);
-        PlayerPrefs.Save();
-
-        VolumeNemo();
+        SettingManager.Instance.SaveAudio(volume, SettingManager.Instance.MusicEnabled);
     }
 
     private void VolumeNemo()
@@ -44,6 +56,6 @@ public class BGMVolume : MonoBehaviour
 
     public void ToggleVolume()
     {
-        volumepanel.SetActive(BGMtoggle.isOn);
+        SettingManager.Instance.SaveAudio(currentVolume, BGMtoggle.isOn);
     }
 }

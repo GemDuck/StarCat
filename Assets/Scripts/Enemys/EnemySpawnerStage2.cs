@@ -1,15 +1,15 @@
 using UnityEngine;
 using System.Collections;
 
-public class EnemySpawner : MonoBehaviour
+public class EnemySpawnerStage2 : MonoBehaviour
 {
     public GameObject[] enemyPrefabs;
 
     private Vector2[] spawnPositions;
 
     [Header("Difficulty Settings")]
-    public float[] spawnIntervals = new float[8]; 
-    public float[] difficultyChangeTimes = new float[8]; 
+    public float[] spawnIntervals = new float[8];
+    public float[] difficultyChangeTimes = new float[8];
 
     private float currentSpawnInterval = 1.8f;
     private int currentDifficultyIndex = 0;
@@ -73,7 +73,7 @@ public class EnemySpawner : MonoBehaviour
     {
         int enemyIndex = 1;
         Vector2 spawnPos = Vector2.zero;
-        Vector2 dir = Vector2.zero;
+        Vector2 dir = Vector2.down;
         float interval = 4.5f;
 
         float randomPosition = Random.Range(0f, 4f);
@@ -82,11 +82,10 @@ public class EnemySpawner : MonoBehaviour
         {
             spawnPos = new Vector2(-9.0f + interval * i + randomPosition, 7.0f);
             GameObject enemy = Instantiate(enemyPrefabs[enemyIndex], spawnPos, Quaternion.identity);
-            dir = Vector2.down;
 
-            if (enemy.GetComponent<Enemy>() != null)
-                enemy.GetComponent<Enemy>().moveDirection = dir;
-            
+            if (enemy.GetComponent<stage1_bubbleEnemy>() != null)
+                enemy.GetComponent<stage1_bubbleEnemy>().moveDirection = dir;
+
             Destroy(enemy, 10f);
 
         }
@@ -96,7 +95,7 @@ public class EnemySpawner : MonoBehaviour
     {
         int enemyIndex = 0;
         Vector2 spawnPos = Vector2.zero;
-        Vector2 dir = Vector2.zero;
+        Vector2 dir = Vector2.left;
         float interval = 3.0f;
 
         float randomPosition = Random.Range(0f, 3f);
@@ -105,11 +104,9 @@ public class EnemySpawner : MonoBehaviour
         {
             spawnPos = new Vector2(10.0f, 4.5f - interval * i + randomPosition);
             GameObject enemy = Instantiate(enemyPrefabs[enemyIndex], spawnPos, Quaternion.identity);
-            dir = Vector2.left;
 
-            if (enemy.GetComponent<Enemy>() != null)
-                enemy.GetComponent<Enemy>().moveDirection = dir;
-
+            if (enemy.GetComponent<stage1_waveEnemy>() != null)
+                enemy.GetComponent<stage1_waveEnemy>().moveDirection = dir;
             Destroy(enemy, 10f);
         }
     }
@@ -144,7 +141,7 @@ public class EnemySpawner : MonoBehaviour
 
                 dir = (playerPos - spawnPos).normalized;
 
-                Enemy3 enemyMove = enemy.GetComponent<Enemy3>();
+                stage2_bird enemyMove = enemy.GetComponent<stage2_bird>();
                 if (enemyMove != null)
                 {
                     enemyMove.SetDirection(dir);
@@ -167,7 +164,7 @@ public class EnemySpawner : MonoBehaviour
             GameObject enemy = Instantiate(enemyPrefabs[enemyIndex], spawnPos, Quaternion.identity);
             Vector2 dir = (playerPos - spawnPos).normalized;
 
-            Enemy4 enemyMove = enemy.GetComponent<Enemy4>();
+            stage2_bird enemyMove = enemy.GetComponent<stage2_bird>();
             if (enemyMove != null)
             {
                 enemyMove.SetDirection(dir);
@@ -178,31 +175,31 @@ public class EnemySpawner : MonoBehaviour
 
     public void GameOver()
     {
-        isSpawning = false; 
+        isSpawning = false;
         StopAllCoroutines();
 
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         foreach (GameObject enemy in enemies)
         {
-            Enemy enemyScript = enemy.GetComponent<Enemy>();
+            stage1_bubbleEnemy enemyScript = enemy.GetComponent<stage1_bubbleEnemy>();
             if (enemyScript != null)
             {
                 enemyScript.speed = 0;
             }
 
-            Enemy2 enemy2Script = enemy.GetComponent<Enemy2>();
+            stage1_waveEnemy enemy2Script = enemy.GetComponent<stage1_waveEnemy>();
             if (enemy2Script != null)
             {
                 enemy2Script.speed = 0;
             }
 
-            Enemy3 enemy3Script = enemy.GetComponent<Enemy3>();
+            stage1_crossFishEnemy enemy3Script = enemy.GetComponent<stage1_crossFishEnemy>();
             if (enemy3Script != null)
             {
                 enemy3Script.speed = 0;
             }
 
-            Enemy4 enemy4Script = enemy.GetComponent<Enemy4>();
+            stage1_fastFishEnemy enemy4Script = enemy.GetComponent<stage1_fastFishEnemy>();
             if (enemy4Script != null)
             {
                 enemy4Script.speed = 0;

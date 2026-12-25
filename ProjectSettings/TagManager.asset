@@ -10,7 +10,7 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - player
   - Water
   - UI
   - 
@@ -43,8 +43,14 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: player
+    uniqueID: 3911687409
+    locked: 0
   - name: UI
     uniqueID: 2954001499
+    locked: 0
+  - name: mask
+    uniqueID: 1224417743
     locked: 0
   m_RenderingLayers:
   - Default

@@ -54,6 +54,20 @@ public class Cutscene : MonoBehaviour
 
     private void Start()
     {
+        if (!cutsceneImage) { EndEnd(); return; }
+        var scaler = cutsceneImage.GetComponentInParent<CanvasScaler>();
+        if (scaler)
+        {
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        }
+        cutsceneImage.preserveAspect = true;
+        var rect = cutsceneImage.rectTransform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+
         if (fadeImage != null)
         {
             Color fadeColor = fadeImage.color;
@@ -69,18 +83,12 @@ public class Cutscene : MonoBehaviour
 
     private void Update()
     {
-        if (isFading)
-            return;
-
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            EndEnd();
-            return;
-        }
-
+        if (GameFlow.Loading) return;
+        if (GameFlow.Skip) { EndEnd(); return; }
+        if (isFading) return;
         timer += Time.deltaTime;
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame || timer >= nTime)
+        if ((timer > .12f && (GameFlow.Confirm || Mouse.current?.leftButton.wasPressedThisFrame == true)) || timer >= nTime)
         {
             NextImage();
         }
@@ -91,11 +99,12 @@ public class Cutscene : MonoBehaviour
         if (cutsceneSprites == null || cutsceneSprites.Length == 0)
         {
             Debug.LogWarning("컷신 이미지가 없습니다.");
+            EndEnd();
             return;
         }
 
         cutsceneImage.sprite = cutsceneSprites[currentIndex];
-        cutsceneImage.SetNativeSize();
+
         timer = 0f;
 
         PlayCutsceneSound();
@@ -230,6 +239,11 @@ public class Cutscene : MonoBehaviour
                     volume = cutsceneSounds[currentIndex].volumes[i];
                 }
 
+                var settings = SettingManager.Instance;
+                string clipName = sound.name.ToLowerInvariant();
+                bool ambient = clipName.StartsWith("rainforest") || clipName.StartsWith("wind") ||
+                    clipName.Contains("chipping") || clipName.Contains("rustling");
+                if (settings && !(ambient ? settings.AmbientEnabled : settings.EffectsEnabled)) continue;
                 sfxAudioSource.PlayOneShot(sound, volume);
             }
         }
@@ -247,6 +261,8 @@ public class Cutscene : MonoBehaviour
             sfxAudioSource.Stop();
         }
 
-        gameObject.SetActive(false);
+        StopAllCoroutines();
+        enabled = false;
+        GameFlow.Advance();
     }
 }

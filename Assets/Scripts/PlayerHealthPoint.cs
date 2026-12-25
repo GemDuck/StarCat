@@ -96,8 +96,8 @@ public class PlayerHealthPoint : MonoBehaviour
 
         GetComponent<PlayerMove>().enabled = false;
 
-        EnemySpawner[] spawners = FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None);
-        foreach (EnemySpawner spawner in spawners)
+        EnemySpawnerStage1[] spawners = FindObjectsByType<EnemySpawnerStage1>(FindObjectsSortMode.None);
+        foreach (EnemySpawnerStage1 spawner in spawners)
         {
             spawner.GameOver();
         }

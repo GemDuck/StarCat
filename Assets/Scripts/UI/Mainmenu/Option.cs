@@ -19,15 +19,16 @@ public class Option : MonoBehaviour
     private Resolution[] resolutions;
     private int currentResolutionIndex = 2;
 
-    void Start()
+    public void RestoreDisplay(int index, bool full, bool applyToScreen)
     {
         SetupResolutions();
-
-        Screen.fullScreen = true;
-
-        if (fullscreenToggle != null)
-            fullscreenToggle.isOn = true;
-
+        currentResolutionIndex = Mathf.Clamp(index, 0, resolutions.Length - 1);
+        if (fullscreenToggle) fullscreenToggle.SetIsOnWithoutNotify(full);
+        if (applyToScreen)
+        {
+            var res = resolutions[currentResolutionIndex];
+            Screen.SetResolution(res.width, res.height, full);
+        }
         UpdateResolutionText();
     }
 
@@ -84,6 +85,11 @@ public class Option : MonoBehaviour
         audioPanel.SetActive(false);
     }
 
+    public void ResetControlKeys()
+    {
+        SettingManager.Instance.RequestResetKeys();
+    }
+
     public void OpenControl()
     {
         menuPanel.SetActive(false);
@@ -118,7 +124,7 @@ public class Option : MonoBehaviour
 
     public void SetFullscreen(bool isFullscreen)
     {
-        Screen.fullScreen = isFullscreen;
+        SettingManager.Instance.SaveFullscreen(isFullscreen);
     }
 
     public void ResolutionLeft()
@@ -147,13 +153,7 @@ public class Option : MonoBehaviour
 
     void ApplyResolution()
     {
-        SetupResolutions();
-
-        Resolution res = resolutions[currentResolutionIndex];
-
-        Screen.SetResolution(res.width, res.height, Screen.fullScreen);
-
-        UpdateResolutionText();
+        SettingManager.Instance.SaveResolution(currentResolutionIndex);
     }
 
     void UpdateResolutionText()

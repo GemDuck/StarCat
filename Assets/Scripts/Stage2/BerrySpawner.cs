@@ -53,8 +53,11 @@ public class BerrySpawner : MonoBehaviour
     }
 
     // 게임 오버 시 남아있는 생성 루틴 정지용
+    public bool Failed { get; private set; }
+
     public void GameOver()
     {
+        Failed = true;
         StopAllCoroutines();
     }
 }

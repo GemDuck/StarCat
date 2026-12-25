@@ -1,25 +1,18 @@
 using UnityEngine;
 using TMPro;
 
-public class cutsceneText : MonoBehaviour
+public class CutsceneNextText : MonoBehaviour
 {
-    private TextMeshProUGUI textUI;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        textUI = GetComponent<TextMeshProUGUI>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        float hh = Mathf.PingPong(Time.time,1f);
-
-        Color c = textUI.color;
-        c.a = hh;
-
-        float ss = 1f + Mathf.Sin(Time.time*3f)*0.1f;
-        transform.localScale = new Vector3(ss,ss,1);
+        var label = GetComponent<TextMeshProUGUI>();
+        label.text = KeyManager.Label(KeyUI.KeyType.SpecialAction) + "  >>";
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 14;
+        label.fontSizeMax = 36;
+        var rect = label.rectTransform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1, 0);
+        rect.anchoredPosition = new Vector2(-36, 20);
+        label.raycastTarget = false;
     }
 }

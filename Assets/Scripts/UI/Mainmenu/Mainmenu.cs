@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class Mainmenu : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class Mainmenu : MonoBehaviour
     public GameObject chapterPanel;
     public TextMeshProUGUI[] chapterTexts;
 
+    public Button startButton, continueButton;
     public int selectChapter = 1;
     public int unlockChapter = 1; //현재 열린 챕터 저장
 
@@ -14,26 +16,18 @@ public class Mainmenu : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1f;
+        unlockChapter = StageProgress.Available;
+        startButton.onClick.AddListener(ClickStart);
+        continueButton.onClick.AddListener(ClickContinue);
+        continueButton.interactable = StageProgress.HasSave;
         chapterPanel.SetActive(false);
         optionPanel.SetActive(false);
-        AA();
+        RefreshChapterLabels();
     }
 
-    void Update()
-    {
-    
-    }
-
-    public void ClickStart()
-    {
-        
-    }
-
-    public void ClickContinue()
-    {
-        chapterPanel.SetActive(false);
-        optionPanel.SetActive(false);
-    }
+    public void ClickStart() => GameFlow.Load(GameFlow.Intro);
+    public void ClickContinue() => StageProgress.Play(StageProgress.Available);
 
     public void ClickOption()
     {
@@ -56,16 +50,16 @@ public class Mainmenu : MonoBehaviour
         }
 
         selectChapter = chapterNumber;
-        AA();
-
+        RefreshChapterLabels();
+        StageProgress.Play(chapterNumber);
     }
 
-
-    void AA()
+    void RefreshChapterLabels()
     {
         for(int i = 0; i < chapterTexts.Length; i++)
         {
             int chapterNumber = i + 1;
+            if (chapterNumber > 2) { chapterTexts[i].gameObject.SetActive(false); continue; }
             chapterTexts[i].alpha = chapterNumber > unlockChapter ? 0.3f : 1f;
         }
     }

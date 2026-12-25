@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using TMPro;
 
 public class KeyUI : MonoBehaviour
@@ -27,94 +28,38 @@ public class KeyUI : MonoBehaviour
 
 
 
-    private void Start()
-    {
+    static KeyUI pending;
 
+    void OnEnable() => RefreshKeyUI();
+
+    public void RefreshKeyUI()
+    {
+        if (pending == this) pending = null;
+        waitingForKey = false;
         guideCanvasGroup = guideText.GetComponent<CanvasGroup>();
         kkey = keyText.GetComponentInChildren<TextMeshProUGUI>(true);
-
-        guideCanvasGroup.alpha = 1f;
-
-
-        guideText.SetActive(false);
-
-        keyText.SetActive(true);
-        
-    }
-
-    private void Update()
-    {
-        if(!waitingForKey)
-            return;
-        
-        foreach(KeyCode key in System.Enum.GetValues(typeof(KeyCode))) //키 확인
-        {
-            //새로 선택한 키 찾으면 변수로 전달
-            if(Input.GetKeyDown(key))
-            {
-                SaveNewKey(key);
-                break;
-            }
-        }
-    }
-
-    private void SaveNewKey(KeyCode newKey)
-    {
-        switch(keyType)
-        {
-            case KeyType.Up:
-                KeyManager.Instance.upKey = newKey;
-                break;
-
-            case KeyType.Down:
-                KeyManager.Instance.downKey=newKey;
-                break;
-            
-            case KeyType.Left:
-                KeyManager.Instance.leftKey=newKey;
-                break;
-
-            case KeyType.Right:
-                KeyManager.Instance.rightKey=newKey;
-                break;
-            
-            case KeyType.SpecialAction:
-                KeyManager.Instance.specialActionKey=newKey;
-                break;
-            
-            case KeyType.Confirm:
-                KeyManager.Instance.confirmKey=newKey;
-                break;
-            
-            case KeyType.SkipPause:
-                KeyManager.Instance.skipPauseKey=newKey;
-                break;
-            
-
-        }
-        if (newKey == KeyCode.Escape)
-    {
-        kkey.text = "ESC";
-    }
-    else if (newKey == KeyCode.Return)
-    {
-        kkey.text = "ENTER";
-    }
-    else if (newKey == KeyCode.Space)
-    {
-        kkey.text = "SPACE BAR";
-    }
-    else
-    {
-        kkey.text = newKey.ToString();
-    }
-        waitingForKey=false;
+        if (kkey) kkey.text = KeyManager.Label(keyType);
         HideGuideText();
+    }
+
+    void Update()
+    {
+        if (!waitingForKey || Keyboard.current == null) return;
+        foreach (var key in Keyboard.current.allKeys)
+        {
+            if (!key.wasPressedThisFrame) continue;
+            if (!KeyManager.Assign(keyType, key.keyCode))
+                Debug.Log("Already assigned or reserved: " + key.keyCode);
+            RefreshKeyUI();
+            break;
+        }
     }
 
     // 버튼 누르면 실행
     public void ShowGuideText()
     {
+        if (pending) pending.RefreshKeyUI();
+        pending = this;
         keyText.SetActive(false);
         guideText.SetActive(true);
 
@@ -159,6 +104,7 @@ public class KeyUI : MonoBehaviour
 
     private void OnDisable()
     {
+        if (pending == this) pending = null;
         waitingForKey = false;
 
         if (guideCanvasGroup != null)
